@@ -27,6 +27,21 @@ services:
       - "/:/host:ro,rslave"
 
     pid: host
+  
+  cAdvisor:
+    image: gcr.io/cadvisor/cadvisor:v1.0.1
+    container_name: cadvisor
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    volumes:
+      - /sys:/sys:ro
+      - /var/run:/var/run:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /:/rootfs:ro
+
 
   grafana:
     image: grafana/grafana:12.0.2
