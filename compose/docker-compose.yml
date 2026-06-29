@@ -29,7 +29,7 @@ services:
     pid: host
   
   cAdvisor:
-    image: gcr.io/cadvisor/cadvisor:v1.0.1
+    image: gcr.io/cadvisor/cadvisor:v0.55.1
     container_name: cadvisor
     restart: unless-stopped
 
@@ -60,3 +60,5 @@ volumes:
   prometheus_data:
 
   grafana_data:
+
+  cadvisor_data:
